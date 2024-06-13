@@ -2,7 +2,6 @@ package kashangwl
 
 import (
 	"context"
-	"go.dtapp.net/gojson"
 	"go.dtapp.net/gorequest"
 )
 
@@ -53,16 +52,17 @@ func newApiOrderResult(result ApiOrderResponse, body []byte, http gorequest.Resp
 // order_id = 订单号
 // http://doc.cqmeihu.cn/sales/order-info.html
 func (c *Client) ApiOrder(ctx context.Context, orderID int64, notMustParams ...gorequest.Params) (*ApiOrderResult, error) {
+
+	// OpenTelemetry链路追踪
+	ctx = c.TraceStartSpan(ctx, "api/order")
+	defer c.TraceEndSpan()
+
 	// 参数
 	params := gorequest.NewParamsWith(notMustParams...)
 	params.Set("order_id", orderID) // 订单号
+
 	// 请求
-	request, err := c.request(ctx, apiUrl+"/api/order", params)
-	if err != nil {
-		return newApiOrderResult(ApiOrderResponse{}, request.ResponseBody, request), err
-	}
-	// 定义
 	var response ApiOrderResponse
-	err = gojson.Unmarshal(request.ResponseBody, &response)
+	request, err := c.request(ctx, "api/order", params, &response)
 	return newApiOrderResult(response, request.ResponseBody, request), err
 }

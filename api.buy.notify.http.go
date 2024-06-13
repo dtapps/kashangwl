@@ -20,9 +20,6 @@ type ResponseApiBuyNotifyHttp struct {
 // ApiBuyNotifyHttp 购买商品 - 回调通知
 // http://doc.cqmeihu.cn/sales/order-status-notify.html
 func (c *Client) ApiBuyNotifyHttp(ctx context.Context, r *http.Request) (validateJson ResponseApiBuyNotifyHttp, err error) {
-
-	// 解析JSON请求体
 	err = gojson.NewDecoder(r.Body).Decode(&validateJson)
-
 	return validateJson, err
 }

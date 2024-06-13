@@ -5,7 +5,7 @@ const (
 )
 
 const (
-	apiUrl = "http://www.kashangwl.com"
+	apiUrl = "http://www.kashangwl.com/"
 )
 
 const (
