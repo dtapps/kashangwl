@@ -4,9 +4,17 @@ import (
 	"go.dtapp.net/gorequest"
 )
 
+func (c *Client) GetCustomerId() int64 {
+	return c.config.customerId
+}
+
 func (c *Client) SetCustomerId(v int64) *Client {
 	c.config.customerId = v
 	return c
+}
+
+func (c *Client) GetCustomerKey() string {
+	return c.config.customerKey
 }
 
 func (c *Client) SetCustomerKey(v string) *Client {

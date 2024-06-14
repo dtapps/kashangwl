@@ -11,15 +11,15 @@ import (
 
 func (c *Client) request(ctx context.Context, url string, param gorequest.Params, response any) (gorequest.Response, error) {
 
-	// 公共参数
-	param.Set("timestamp", time.Now().UnixNano()/1e6)
-	param.Set("customer_id", c.config.customerId)
-
-	// 签名参数
-	param.Set("sign", c.getSign(c.config.customerKey, param))
-
 	// 请求地址
 	uri := apiUrl + url
+
+	// 公共参数
+	param.Set("timestamp", time.Now().UnixNano()/1e6)
+	param.Set("customer_id", c.GetCustomerId())
+
+	// 签名参数
+	param.Set("sign", c.getSign(c.GetCustomerKey(), param))
 
 	// 设置请求地址
 	c.httpClient.SetUri(uri)
